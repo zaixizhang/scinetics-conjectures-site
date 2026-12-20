@@ -1,0 +1,47 @@
+.fc{border:1px solid var(--line);background:#f5f5f0;padding:clamp(15px,3vw,30px);border-radius:5px}
+.fc-tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);font:.94rem/1.35 var(--ui)}
+.fc-tabs button{padding:4px 0 14px;color:var(--muted)}
+.fc-tabs button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 -2px var(--green)}
+.paper .fc h3{font:520 1.18rem/1.55 var(--body);margin:22px 0 14px}
+.paper .fc p{font:.94rem/1.7 var(--ui);margin:16px 0 0;color:#4e584f}
+.fc-drawing{width:100%;display:block;overflow:visible;margin:24px 0}
+.fc-drawing text{font:19px var(--ui)}
+.fc-bar{font:.95rem/1.4 var(--ui);display:grid;grid-template-columns:minmax(5em,29%) 1fr auto;align-items:center;gap:15px;margin:20px 0}
+.fc-bar>div{background:#e1e4db}
+.fc-bar i{background:var(--green);height:17px;display:block}
+.fc-bar:nth-child(odd) i{background:var(--warm)}
+.fc-bar b{font:400 .96rem var(--mono),var(--ui);text-align:right;min-width:6em}
+.fc-bar span{overflow-wrap:anywhere}
+.flow-arrow{display:inline-flex;width:30px;height:16px;vertical-align:middle;align-items:center;position:relative;overflow:hidden;color:inherit}
+.flow-arrow svg{display:block;width:28px;height:14px;overflow:visible}
+.flow-arrow.rev{transform:rotate(180deg)}
+.flow-arrow path{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.flow-arrow .trail{stroke-dasharray:3 5}
+.adjacent a{display:inline-flex;align-items:center;gap:8px}
+.join-note>div a{display:inline-flex;gap:5px;align-items:center}
+.end-date{display:grid;gap:4px;justify-items:end}
+.motion-switch{font-size:.82rem;display:inline-flex;gap:6px;align-items:center;color:var(--green)}
+.motion-switch:before{content:"Ⅱ";font-family:var(--mono)}
+.motion-switch[aria-pressed=true]:before{content:"▷"}
+@keyframes travel{to{stroke-dashoffset:-32}}
+@keyframes trickle{to{stroke-dashoffset:-50}}
+@keyframes moveTip{0%,100%{transform:translateX(-2px)}50%{transform:translateX(1px)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sweepIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ html:not(.still) .flow-arrow .trail{animation:travel 2.5s linear infinite}
+ html:not(.still) .flow-arrow .tip{animation:moveTip 1.8s ease-in-out infinite}
+ html:not(.still) .flow-path{animation:trickle 3.6s linear infinite}
+ html:not(.still) .join-drawing .join-pulse{animation:trickle 3.9s linear infinite}
+ html:not(.still) .stages.grown i,html:not(.still) .grown :is(.sf-bar,.comp-track>i,.fc-bar i){transform-origin:left center;animation:growX .74s cubic-bezier(.2,.7,.21,1) both}
+ html:not(.still) .grown .signed .comp-track>i:not([style*="left:50%"]){transform-origin:right center}
+ html:not(.still) .grown .annual-columns i:before{transform-origin:bottom;animation:growY .8s cubic-bezier(.17,.66,.33,1) both}
+ html:not(.still) .grown .annual-columns i[style*="--origin:50%"]:before{transform-origin:top}
+ html:not(.still) .grown :is(.stacked,.paired-lines,.sf-observed-line,.mf-mat){animation:sweepIn .8s cubic-bezier(.2,.7,.28,1) both}
+ html:not(.still) .grown :is(.fc-bar,.comp-line,.sf-row,li):nth-child(2n) i{animation-delay:.055s}
+}
+@media(prefers-reduced-motion:reduce){.motion-switch{display:none}}
+@media(max-width:600px){.fc-bar{grid-template-columns:1fr auto;gap:7px 16px}.fc-bar>div{grid-column:1/-1;grid-row:2}.fc-bar i{height:13px}.fc-drawing text{font-size:23px}.fc-tabs{gap:15px;font-size:.89rem}.adjacent a{gap:3px}.adjacent .flow-arrow{width:22px}.paper .fc h3{font-size:1.07rem}.end-date{justify-items:start}.fc{padding-inline:12px}}
+@media print{.flow-arrow,.motion-switch{display:none}}
+

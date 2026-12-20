@@ -1,0 +1,53 @@
+{
+  "id": "SCG2-001",
+  "snapshot_date": "2026-12-20",
+  "version": 1,
+  "stage": "hypothesis_only",
+  "independent_replication": false,
+  "first_in_literature_verified": false,
+  "scinetics_27b_used": false,
+  "lead_id": "pancreas--pituitary-gland",
+  "lead_state": "overlap",
+  "lead_basis": "Largest minimum of nine percentage-point contrasts among seven numerically eligible pairs deferred for organ overlap.",
+  "bridge": "Manual follow-up across HPA, GeneSpeed and Ives et al.; no statistical inference from an organ pair to a peptide.",
+  "population": "Normal adult human pancreatic islet PP cells compared with alpha and beta cells of the same donor.",
+  "claim_zh": "在正常成人胰岛 PP 细胞中，SCG2 中段天然加工产物较胞质在核内富集，manserin 偏向胞质。两者的分离程度在 PP 细胞中大于同供体的 α 和 β 细胞。",
+  "reference": {
+    "protein": "UniProt P13521",
+    "length": 617,
+    "coordinates": "1-based inclusive precursor; no signal peptide subtraction",
+    "gene": "SCG2",
+    "ensembl_gene": "ENSG00000171951"
+  },
+  "regions": {
+    "M": [
+      285,
+      336
+    ],
+    "C": [
+      527,
+      566
+    ]
+  },
+  "M": "Sum of naturally occurring SCG2 fragments with both termini in 285..336 and identity resolved. The interval itself is not asserted to be a single identified molecule.",
+  "C": "Sequence-defined manserin, residues 527..566. Record modified forms explicitly and specify inclusion before testing.",
+  "K": "molar concentration inside nucleus / molar concentration in cytoplasm, for the same product and cell class",
+  "D": "ln(K(M)) - ln(K(C))",
+  "unit": "independent donor, with within-donor cell-class comparisons",
+  "joint_directions": [
+    "median(ln K_M_PP) > 0",
+    "median(-ln K_C_PP) > 0",
+    "median(D_PP - D_alpha) > 0",
+    "median(D_PP - D_beta) > 0"
+  ],
+  "limits": [
+    "no localization measurements specific to the two products yet",
+    "candidate selected after looking at evidence",
+    "release overlap",
+    "cross-reactivity",
+    "perinuclear projection or segmentation error",
+    "no nucleoplasmic function established"
+  ],
+  "evidence_file": "../evidence/sources.csv",
+  "donor_measurements_included": 0
+}

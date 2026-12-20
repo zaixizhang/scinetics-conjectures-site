@@ -1,0 +1,21 @@
+﻿id,url,source,locator,what_it_supports,limits,snapshot_date
+01,https://v25.proteinatlas.org/ENSG00000171951-SCG2/tissue/pancreas,HPA v25 | SCG2 胰腺,Multiplex staining · HPA075062,PP 核内，α、β 胞质。定性分档见 annotations.csv。,无法分辨天然片段、完整前体或非特异结合。,2026-12-20
+02,https://doi.org/10.1002/pmic.70044,Ives 等 · Proteomics 2025 · PMID 40977091,Chromogranin-C 段和图 S10,整体人胰岛报告 18 个 SCG2 蛋白形式。区间 285–336 和 475–610，manserin 为 527–566。,两段是报道的分布范围。不能假设 285–336 是单一片段，也没有 PP 亚细胞定位。,2026-12-20
+03,https://v25.proteinatlas.org/ENSG00000171951-SCG2/summary/antibody,HPA v25 | SCG2 两支抗体,Antigen information · 表头与序列一同核对,抗原 HPA011893 长 143 aa，HPA075062 长 85 aa。,抗原序列与结合表位、实际靶分子不同。第二支抗体的序列覆盖不等于有独立成像。,2026-12-20
+04,https://hmdb.ca/proteins/HMDBP07991,HMDBP07991 | UniProt P13521,Protein sequence · 617 residues,人 SCG2 全长前体，本包采用从 1 开始的闭区间坐标。,换用成熟链编号会造成偏移。,2026-12-20
+05,https://pubmed.ncbi.nlm.nih.gov/18020452/,Yoo 等 · Biochemistry 2007 · PMID 18020452,Abstract · 核质储钙囊泡,已有 SCG2 核内定位的研究先例。,不能直接推出人 PP 细胞内任何指定片段的位置或功能。,2026-12-20
+06,https://pubmed.ncbi.nlm.nih.gov/18221483/,Stridsberg 等 · J Anat 2008 · PMID 18221483,Abstract · region-specific antibodies,人胰岛不同抗原区域的免疫信号随细胞类群变化。,不同抗体、不同识别区。不能据此还原本项目的天然端点。,2026-12-20
+07,https://v25.proteinatlas.org/ENSG00000175426-PCSK1/tissue/pancreas,HPA v25 | PCSK1 胰腺,Multiplex staining · HPA079656,PP 细胞有额外核内信号。,需对照的同平台现象，并不能据此认定伪影。,2026-12-20
+08,https://v25.proteinatlas.org/ENSG00000164756-SLC30A8/tissue/pancreas,HPA v25 | SLC30A8 胰腺,Multiplex staining · HPA076165,PP 细胞有额外核内信号。,同平台，同样无法单独认定伪影。,2026-12-20
+09,https://pmc.ncbi.nlm.nih.gov/articles/PMC2532782/,GeneSpeed Beta Cell · PMC2532782,Example 4 · Table 2,垂体与胰岛共享候选包括 SCG2。,历史交集仅用于选题，不能替代当前人 PP 分区数据。,2026-12-20
+10,https://v25.proteinatlas.org/humanproteome/tissue/pituitary%2Bgland,HPA v25 | 垂体,Group enriched genes · SCG2,SCG2 组织成组富集列出脑、肾上腺和垂体。,整胰腺未列在这一组。组织 G 列没有给出两者交集。,2026-12-20
+T22,https://v22.proteinatlas.org/humanproteome/tissue/tissue%2Bspecific,HPA v22 | tissue specific,Table 2,正常组织 E/G/H/N 汇总计数。,三个版本可能复用数据。只用于探索性筛查。,2026-12-20
+T24,https://v24.proteinatlas.org/humanproteome/tissue/tissue%2Bspecific,HPA v24 | tissue specific,Table 3,正常组织 E/G/H/N 汇总计数。,三个版本可能复用数据。只用于探索性筛查。,2026-12-20
+T25,https://v25.proteinatlas.org/humanproteome/tissue/tissue%2Bspecific,HPA v25 | tissue specific,Table 3,正常组织 E/G/H/N 汇总计数。,三个版本可能复用数据。只用于探索性筛查。,2026-12-20
+11,https://doi.org/10.25345/C51N7Z051,MassIVE MSV000097810,Dataset summary,6 位供体整体人胰岛。原始数据入口，包含对照和处理条件。,登记页标示 Partial Public。未下载原谱，不能直接作为供体配对的核质测量。,2026-12-20
+12,https://github.com/ashleyives/top_down_islets_cytokine/blob/f66043a5a79cb8648ab9bb879b9d0682aa371361/FigureSI_rectangle_plots..R#L821-L1008,Ives 论文 GitHub | SCG2 绘图段,821–864、935–937 行,使用人工标注表，manserin 位置为 527–566，偏移值为 0。,仓库版本为本次交接时快照。脚本不是实测数据。,2026-12-20
+13,https://github.com/ashleyives/top_down_islets_cytokine/blob/f66043a5a79cb8648ab9bb879b9d0682aa371361/0b_loading_spectralcount_data.R#L11-L17,Ives 论文 GitHub | 谱计数导入,11–17 行,依赖本地 .RData 或外部数据系统。,Git 仓库不含所需的全部输入。,2026-12-20
+14,https://pmc.ncbi.nlm.nih.gov/articles/PMC12716117/,Ives 等 · 全文备选链接,Data availability statement,论文指向代码仓库和 MassIVE 数据集。,与 02 同一项研究，不能合并计为两次复现。,2026-12-20
+15,https://www.uniprot.org/uniprotkb/P13521/entry,UniProt P13521,SCG2_HUMAN,交叉核对物种、登录号和前体编号的入口。,本包实际映射使用 04 的参考序列。,2026-12-20
+16,https://www.proteinatlas.org/about/licence,Human Protein Atlas,Licence and citation,HPA 资料署名与许可入口。,同一数据库的多次注释不等于独立测量。,2026-12-20
+17,https://conjectures.claude.com/,Claude Conjectures,公开目录,仅用于先前 270 个英文标题的关键词对照。,标题缺词无法确认文献首创。,2026-12-20

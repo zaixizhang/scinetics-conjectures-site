@@ -1,0 +1,388 @@
+/* All layout decisions follow the article column, including on split screens. */
+.sci-fig {
+  --sf-ink: #20231f;
+  --sf-sub: #545c55;
+  --sf-rule: #d6d9d0;
+  --sf-scale: #949e93;
+  --sf-paper: #faf9f5;
+  --sf-teal: #115e56;
+  --sf-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  position: relative;
+  container: science / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--sf-ink);
+  background: var(--sf-paper);
+  font: inherit;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  text-wrap: wrap;
+  overflow-wrap: normal;
+}
+.sci-fig *, .sci-fig *::before, .sci-fig *::after { box-sizing: border-box }
+.sci-fig .sf-cool { --tone: var(--sf-teal); --fill: #115e56; --pale: #b0d3ca; --wash: #dcedea }
+.sci-fig .sf-warm { --tone: #a14325; --fill: #c05332; --pale: #f0b89f; --wash: #f7e5dc }
+.sci-fig .sf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sci-fig .sf-tools,
+.sci-fig .sf-site-label,
+.sci-fig .sf-measure-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .375rem .625rem;
+}
+.sci-fig .sf-tools {
+  padding-block: .375rem .625rem;
+  border-bottom: 1px solid var(--sf-rule);
+}
+.sci-fig .sf-title {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.sci-fig .sf-title span {
+  border-left: 1px solid var(--sf-rule);
+  margin-left: .625rem;
+  padding-left: .625rem;
+  color: var(--sf-sub);
+  font-weight: 400;
+  font-size: .875rem;
+  line-height: 1.1;
+}
+.sci-fig .sf-options {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #bdc6bb;
+  border-radius: 3px;
+}
+.sci-fig .sf-options button {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  padding: .375rem .5rem;
+  width: auto;
+  min-height: 2.4375rem;
+  min-width: 2.625rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--sf-ink);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sci-fig .sf-options button:hover { background: #e3ebe5 }
+.sci-fig .sf-options button[aria-checked=true] {
+  color: #fff;
+  background: var(--sf-teal);
+  box-shadow: 0 0 0 1px var(--sf-teal);
+  border-radius: 2px;
+}
+.sci-fig .sf-options button:focus-visible {
+  position: relative;
+  outline: 2px solid #934023;
+  outline-offset: 3px;
+  z-index: 1;
+}
+.sci-fig .sf-note {
+  border-top: 1px solid var(--sf-rule);
+  padding-block: .75rem .25rem;
+  color: var(--sf-sub);
+  line-height: 1.65;
+  font-size: .875rem;
+}
+
+/* Fixed-width tick labels stay inside the first and last edges of the plot. */
+.sci-fig .sf-axis {
+  position: relative;
+  height: 1.625rem;
+  color: var(--sf-sub);
+  border-bottom: 1px solid var(--sf-scale);
+  font: .8125rem/1 var(--sf-mono);
+}
+.sci-fig .sf-axis > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.sci-fig .sf-axis > span::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: .4rem;
+  border-left: 1px solid var(--sf-scale);
+}
+.sci-fig .sf-axis > span > span { position: absolute; transform: translateX(-50%) }
+.sci-fig .sf-axis > span:first-child > span { transform: none }
+.sci-fig .sf-axis > span:last-child > span { transform: translateX(-100%) }
+.sci-fig .sf-axis > span:last-child::after { left: -1px }
+.sci-fig .sf-guide {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px dotted #d5d9cf;
+}
+.sci-fig .sf-guide:last-of-type { transform: translateX(-1px) }
+.sci-fig .sf-axis-label { display: none; color: var(--sf-sub); font-size: .8125rem }
+.sci-fig .sf-map-axis,
+.sci-fig .sf-rna-head { padding-top: 1.125rem }
+
+/* Aligned antigen and region tracks. The pale strip is their exact intersection. */
+.sci-fig .sf-pair {
+  display: grid;
+  grid-template-areas: "antigen" "map" "segment";
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding-block: .8125rem;
+}
+.sci-fig .sf-pair + .sf-pair { border-top: 1px dotted var(--sf-rule) }
+.sci-fig .sf-site-label { color: var(--tone); font-size: .875rem; font-weight: 600 }
+.sci-fig .sf-range {
+  font: .875rem/1.45 var(--sf-mono);
+  color: var(--sf-sub);
+}
+.sci-fig .sf-site-a { grid-area: antigen }
+.sci-fig .sf-site-b { grid-area: segment }
+.sci-fig .sf-map-field {
+  grid-area: map;
+  position: relative;
+  height: 5rem;
+}
+.sci-fig .sf-bands {
+  position: absolute;
+  inset: 19% 0;
+  border-block: 1px solid #c7cdc4;
+}
+.sci-fig .sf-bands > i {
+  position: absolute;
+  display: block;
+}
+.sci-fig .sf-common {
+  inset-block: 0;
+  background: var(--wash);
+  border-inline: 1px dashed var(--tone);
+}
+.sci-fig .sf-antigen, .sci-fig .sf-segment { height: .75rem }
+.sci-fig .sf-antigen {
+  top: -1px;
+  transform: translateY(-50%);
+  background: var(--fill);
+}
+.sci-fig .sf-segment {
+  bottom: -1px;
+  transform: translateY(50%);
+  border: 1px solid var(--tone);
+  background: var(--pale);
+}
+.sci-fig .sf-overlap {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: center;
+  gap: .375rem;
+  color: var(--tone);
+  background: var(--sf-paper);
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+.sci-fig .sf-overlap b, .sci-fig .sf-delta b {
+  color: inherit;
+  font: 600 .9375rem/1.3 var(--sf-mono);
+}
+.sci-fig .sf-overlap::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--pale);
+}
+.sci-fig .sf-context { margin-top: 1rem }
+.sci-fig .sf-mini {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  font: .8125rem/1.6 var(--sf-mono);
+  color: var(--sf-sub);
+}
+.sci-fig .sf-mini > span {
+  position: relative;
+  flex: 1;
+  height: .25rem;
+  background: var(--sf-rule);
+}
+.sci-fig .sf-mini i { position: absolute; inset-block: -.125rem; background: var(--fill) }
+.sci-fig .sf-mini > span > span {
+  position: absolute;
+  inset-block: -.5rem;
+  border: 1px solid var(--tone);
+}
+.sci-fig .sf-reported {
+  border-top: 1px dotted var(--sf-rule);
+  padding-block: .75rem;
+}
+.sci-fig .sf-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .625rem;
+  margin-bottom: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.sci-fig .sf-source span:last-child {
+  color: var(--sf-sub);
+  font-weight: 400;
+}
+.sci-fig .sf-observed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.sci-fig .sf-observed .sf-range, .sci-fig .sf-observed-line { grid-area: 1 / 1 }
+.sci-fig .sf-observed .sf-range {
+  justify-self: start;
+  z-index: 1;
+  padding-right: .5rem;
+  background: var(--sf-paper);
+}
+.sci-fig .sf-observed-line { position: relative; height: 1.75rem }
+.sci-fig .sf-observed-line::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--sf-rule);
+}
+.sci-fig .sf-observed-line > span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: .5rem;
+  background: var(--fill);
+}
+
+/* Both tissues use the same horizontal scale for all three measures. */
+.sci-fig .sf-measure { padding-block: .875rem 1rem }
+.sci-fig .sf-measure + .sf-measure { border-top: 1px dotted var(--sf-rule) }
+.sci-fig .sf-measure-head { gap: .375rem; margin-bottom: .625rem }
+.sci-fig .sf-measure-name, .sci-fig .sf-delta {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .125rem;
+}
+.sci-fig .sf-measure-name { font-weight: 600 }
+.sci-fig .sf-formula { font: .875rem/1.4 var(--sf-mono); color: var(--sf-sub) }
+.sci-fig .sf-delta {
+  color: var(--tone);
+  text-align: right;
+  align-items: flex-end;
+  font-size: .875rem;
+  margin-left: auto;
+}
+.sci-fig .sf-rna-grid {
+  display: grid;
+  grid-template-areas: "name count value" "bar bar bar";
+  grid-template-columns: minmax(0, 1fr) auto 4.25rem;
+  align-items: center;
+  gap: .375rem .625rem;
+  font-size: .875rem;
+}
+.sci-fig .sf-rna-head {
+  grid-template-areas: "bar";
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  text-align: right;
+}
+.sci-fig .sf-rna-head .sf-axis-label:first-child { text-align: left }
+.sci-fig .sf-rna-head .sf-axis, .sci-fig .sf-track { grid-area: bar }
+.sci-fig .sf-row + .sf-row { margin-top: .625rem }
+.sci-fig .sf-name { grid-area: name; color: var(--tone); font-weight: 500 }
+.sci-fig .sf-count, .sci-fig .sf-percent {
+  text-align: right;
+  font: .875rem/1.45 var(--sf-mono);
+  white-space: nowrap;
+}
+.sci-fig .sf-count { grid-area: count; color: var(--sf-sub) }
+.sci-fig .sf-percent { grid-area: value; font-weight: 600 }
+.sci-fig .sf-track {
+  position: relative;
+  height: .625rem;
+  background: #e7e9e2;
+}
+.sci-fig .sf-track .sf-guide { inset-block: -.125rem; border-left: 1px solid #cdd3c9 }
+.sci-fig .sf-track .sf-guide:nth-child(6) { transform: translateX(-1px) }
+.sci-fig .sf-bar { position: absolute; inset: 0 auto 0 0; background: var(--fill) }
+
+@container science (min-width: 29rem) {
+  .sci-fig .sf-options button { padding-inline: .75rem; min-height: 2.125rem; min-width: 3rem }
+  .sci-fig .sf-measure-name, .sci-fig .sf-delta { flex-direction: row; align-items: baseline; gap: .375rem }
+  .sci-fig .sf-measure-name { gap: .75rem; font-size: 1rem }
+  .sci-fig .sf-map {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 0 1.25rem;
+    align-items: center;
+  }
+  .sci-fig .sf-map .sf-axis-label { display: block }
+  .sci-fig .sf-observed-line { grid-column: 2 }
+  .sci-fig .sf-pair { grid-template-areas: "antigen map" "segment map"; padding-block: .25rem }
+  .sci-fig .sf-site-label { flex-direction: column; align-items: start; gap: .125rem }
+  .sci-fig .sf-map-field { height: 7.5rem }
+  .sci-fig .sf-bands { inset-block: 25% }
+  .sci-fig .sf-overlap { gap: .5rem; font-size: .875rem }
+}
+@container science (min-width: 34rem) {
+  .sci-fig .sf-rna-grid {
+    grid-template-columns: 8.125rem minmax(0, 1fr) 5.375rem 4rem;
+    grid-template-areas: "name bar count value";
+    gap: .75rem;
+  }
+  .sci-fig .sf-rna-head .sf-axis-label { display: block }
+  .sci-fig .sf-name { font-size: .9375rem }
+  .sci-fig .sf-row + .sf-row { margin-top: .375rem }
+  .sci-fig .sf-measure-head { margin-bottom: .75rem }
+}
+@media (forced-colors: active) {
+  .sci-fig .sf-options button[aria-checked=true] { outline: 2px solid Highlight; outline-offset: -2px }
+  .sci-fig .sf-antigen, .sci-fig .sf-bar, .sci-fig .sf-mini i { background: CanvasText }
+}
+@media print {
+  .sci-fig { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  .sci-fig .sf-options { border: none }
+  .sci-fig .sf-options button[aria-checked=false] { display: none }
+  .sci-fig .sf-options button[aria-checked=true] {
+    color: var(--sf-ink);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    min-height: 0;
+    min-width: 0;
+  }
+  .sci-fig .sf-antigen, .sci-fig .sf-bar { border: 1px solid var(--tone) }
+}

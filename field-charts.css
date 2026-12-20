@@ -1,0 +1,52 @@
+.field-plot{container-type:inline-size;font-family:var(--ui);padding-block:8px 20px;border-bottom:1px solid var(--line);font-size:.9375rem}
+.field-top,.period-label,.field-key,.field-key span,.time-axis,.metric-axis{display:flex;align-items:center;gap:10px}
+.field-top{flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.field-top [role=radiogroup]{display:flex;border:1px solid #bbbfb7;border-radius:3px}
+.field-top button{padding:6px 12px;font-size:.9rem;min-height:36px}
+.field-top button[aria-checked=true]{color:white;background:var(--green)}
+.field-top strong,.period-label b{font-weight:600}
+.field-inner{padding-top:14px}
+.paper .field-note{font:.9rem/1.7 var(--ui);letter-spacing:0;color:#5f685e;margin-top:16px}
+.annual{margin:20px 4px 8px 41px}
+.rise-grid{height:215px;position:relative}
+.scale-tick{position:absolute;width:100%;border-top:1px solid #dddfd8}
+.scale-tick.zero{border-color:#777f77}
+.scale-tick span{position:absolute;right:calc(100% + 5px);font: .8125rem var(--mono);transform:translateY(-50%)}
+.annual-bands,.annual-columns{position:absolute;inset:0;display:flex}
+.annual-bands span+span{border-left:1px dotted #c1c4b8}
+.annual-bands .holdout{background:#0f51490c}
+.annual-columns i{flex:1;position:relative}
+.annual-columns i:before{content:"";inset-inline:15%;position:absolute;top:var(--origin);height:var(--bar);background:var(--tone)}
+.annual-columns i.marked{background:#0f514924;outline:1px solid #40887e}
+.time-axis,.metric-axis{font:.8125rem/1.6 var(--mono);justify-content:space-between;margin-top:7px}
+.year-scan{text-align:center;background:var(--tint);display:block;padding:10px 16px}
+.year-scan input{width:100%;accent-color:var(--green);display:block;margin:5px auto;cursor:pointer}
+.field-key i,.band-point,.paired-lines i{display:block;width:11px;height:11px;background:var(--green);border-radius:100%}
+.field-key .warm,.paired-lines .warm i,.paired-lines .warm{background:var(--warm)}
+.field-key b{font: .9rem var(--mono);margin-left:auto}
+.paired,.band{margin-top:22px}
+.period-label strong{margin-left:auto;font-weight:500;color:var(--green)}
+.paired-lines{padding:5px 0;position:relative;background:repeating-linear-gradient(to right,#dcdcd3 0,#dcdcd3 1px,transparent 1px,transparent 25%);border-right:1px solid var(--line)}
+.paired-lines span{display:block;margin:17px 0;height:2px;background:var(--green);color:var(--green);position:relative}
+.paired-lines .warm{color:var(--warm);margin-top:25px}
+.paired-lines i{position:absolute;top:1px;right:0;transform:translate(50%,-50%)}
+.paired-lines em{position:absolute;top:0;right:12px;background:var(--paper);padding:1px 5px;font:.875rem/1.2 var(--mono);transform:translateY(-52%)}
+.metric-axis{gap:2px;border-top:1px solid var(--line);padding-top:4px;margin-top:0}
+.band-scale{position:relative;height:40px;margin:5px 0}
+.band-scale:before{content:"";position:absolute;top:50%;width:100%;background:var(--line);height:1px}
+.zero-line,.target-line{position:absolute;border-left:1px solid #8a968e;height:100%}
+.target-line{border-left:2px dashed var(--warm)}
+.interval{position:absolute;height:3px;background:var(--green);top:50%;transform:translateY(-50%)}
+.band-point{position:absolute;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--paper)}
+.band-text{font-size:.875rem;color:var(--muted)}
+.uncertainty .metric-axis{margin-top:12px}
+@container(max-width:440px){
+.field-top{display:grid;justify-content:stretch}
+.field-top button{flex:1}
+.period-label,.field-key,.year-scan{font-size:.875rem;gap:7px}
+.field-key b{font-size:.8125rem}
+.field-key span{gap:6px}
+.period-label{flex-wrap:wrap}
+.annual-columns i:before{inset-inline:9%}
+}
+

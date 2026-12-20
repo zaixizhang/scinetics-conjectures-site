@@ -1,0 +1,8 @@
+﻿source,gene,multiplex_antibody,cell,HPA_location,HPA_marker_overlap_bin,role
+01,SCG2,HPA075062,PP,nuclear,>75%,main
+01,SCG2,HPA075062,alpha,cytoplasm,<25%,additional
+01,SCG2,HPA075062,beta,cytoplasm,<25%,additional
+01,SCG2,HPA075062,delta,no_overlap_reported,no_overlap,context
+01,SCG2,HPA075062,epsilon,no_overlap_reported,no_overlap,context
+07,PCSK1,HPA079656,PP,nuclear,<25%,additional
+08,SLC30A8,HPA076165,PP,nuclear,25-50%,additional
